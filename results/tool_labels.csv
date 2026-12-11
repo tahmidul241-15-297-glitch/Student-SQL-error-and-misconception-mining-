@@ -1,0 +1,91 @@
+submission_id,rule_ids,categories,exec_status,exec_note,feedback
+1,,,match,,
+2,WH_AGG_IN_WHERE,where_vs_having,error,misuse of aggregate: COUNT(),"WHERE filters rows before grouping, so it cannot use an aggregate; use HAVING."
+3,,,match,,
+4,SEM_RESULT_MISMATCH,semantic,mismatch,"expected 7 row(s), got 16",The query runs but its result differs from the expected answer; re-read the question.
+5,,,match,,
+6,SEM_RESULT_MISMATCH,semantic,mismatch,"expected 6 row(s), got 0",The query runs but its result differs from the expected answer; re-read the question.
+7,SEM_RESULT_MISMATCH,semantic,mismatch,"expected 2 row(s), got 1",The query runs but its result differs from the expected answer; re-read the question.
+8,,,match,,
+9,SYN_PAREN,syntax,error,incomplete input,Parentheses do not match: every '(' needs a closing ')'.
+10,LOGIC_LIKE_NO_WILDCARD,logic,mismatch,"expected 3 row(s), got 0","LIKE 'A' has no % or _, so it behaves like =; add a wildcard such as 'A%'."
+11,SEM_RESULT_MISMATCH,semantic,mismatch,"expected 2 row(s), got 1",The query runs but its result differs from the expected answer; re-read the question.
+12,NULL_NOT_IN_SUBQUERY,null_handling,match,,"If the sub-query returns a NULL, NOT IN returns no rows; prefer NOT EXISTS."
+13,LOGIC_ALWAYS_FALSE,logic,mismatch,"expected 10 row(s), got 0",'d.dept_name = 'CSE' AND d.dept_name = 'EEE'' can never be true; you probably need OR or IN.
+14,,,match,,
+15,LOGIC_LIKE_NO_WILDCARD,logic,mismatch,"expected 3 row(s), got 0","LIKE 'A' has no % or _, so it behaves like =; add a wildcard such as 'A%'."
+16,,,match,,
+17,AGG_GROUPBY_MISSING,aggregation,mismatch,"expected 2 row(s), got 2",'name' is selected but is neither aggregated nor listed in GROUP BY.
+18,SEM_RESULT_MISMATCH,semantic,mismatch,"expected 3 row(s), got 0",The query runs but its result differs from the expected answer; re-read the question.
+19,SYN_QUOTE,syntax,error,"unrecognized token: ""'A%""",A quote (') is opened but never closed: 'A%...
+20,,,match,,
+21,AGG_MIXED_NO_GROUP,aggregation,mismatch,"expected 3 row(s), got 1",SELECT mixes an aggregate with a plain column but there is no GROUP BY.
+22,,,match,,
+23,,,match,,
+24,SYN_PAREN,syntax,error,incomplete input,Parentheses do not match: every '(' needs a closing ')'.
+25,SEM_RESULT_MISMATCH,semantic,mismatch,"expected 6 row(s), got 0",The query runs but its result differs from the expected answer; re-read the question.
+26,,,match,,
+27,WH_HAVING_NO_AGG,where_vs_having,mismatch,"expected 2 row(s), got 3",HAVING without an aggregate is usually a WHERE condition.
+28,SYN_PAREN,syntax,error,incomplete input,Parentheses do not match: every '(' needs a closing ')'.
+29,LOGIC_BETWEEN_REVERSED,logic,mismatch,"expected 6 row(s), got 0",BETWEEN 3 AND 2 is empty; the lower bound must come first.
+30,LOGIC_ALWAYS_FALSE,logic,mismatch,"expected 10 row(s), got 0",'d.dept_name = 'CSE' AND d.dept_name = 'EEE'' can never be true; you probably need OR or IN.
+31,SYN_KEYWORD_TYPO,syntax,error,"near ""student"": syntax error",'FORM' looks like a misspelling of FROM.
+32,LOGIC_EQ_WILDCARD,logic,mismatch,"expected 3 row(s), got 0",= does not expand %; use LIKE for pattern matching.
+33,SYN_BETWEEN_NO_AND,syntax,error,"near ""ORDER"": syntax error",BETWEEN needs the form: x BETWEEN low AND high.
+34,AGG_MIXED_NO_GROUP,aggregation,mismatch,"expected 2 row(s), got 1",SELECT mixes an aggregate with a plain column but there is no GROUP BY.
+35,,,match,,
+36,SEM_RESULT_MISMATCH,semantic,mismatch,"expected 3 row(s), got 0",The query runs but its result differs from the expected answer; re-read the question.
+37,NULL_EQ_NULL,null_handling,mismatch,"expected 4 row(s), got 0","Nothing equals NULL, not even NULL; use IS NULL or IS NOT NULL."
+38,,,match,,
+39,,,match,,
+40,,,match,,
+41,,,match,,
+42,SYN_BETWEEN_NO_AND,syntax,error,"near ""ORDER"": syntax error",BETWEEN needs the form: x BETWEEN low AND high.
+43,,,match,,
+44,SYN_MISSING_COMMA,syntax,error,"near ""."": syntax error",Two column names sit next to each other in the SELECT list; separate them with a comma.
+45,SYN_KEYWORD_TYPO,syntax,error,"near ""student"": syntax error",'FORM' looks like a misspelling of FROM.
+46,,,match,,
+47,,,match,,
+48,WH_HAVING_NO_AGG,where_vs_having,mismatch,"expected 2 row(s), got 3",HAVING without an aggregate is usually a WHERE condition.
+49,SYN_MISSING_COMMA,syntax,error,"near ""."": syntax error",Two column names sit next to each other in the SELECT list; separate them with a comma.
+50,SEM_RESULT_MISMATCH,semantic,mismatch,"expected 7 row(s), got 16",The query runs but its result differs from the expected answer; re-read the question.
+51,,,match,,
+52,AGG_GROUPBY_MISSING,aggregation,mismatch,"expected 3 row(s), got 3",'name' is selected but is neither aggregated nor listed in GROUP BY.
+53,JOIN_CARTESIAN,join,mismatch,"expected 7 row(s), got 496",Several tables are listed in FROM but WHERE does not connect them (e.g. a.id = b.a_id).
+54,,,match,,
+55,SUBQ_IN_MULTICOLUMN,subquery,error,sub-select returns 2 columns - expected 1,The sub-query after IN must return exactly one column.
+56,,,match,,
+57,AGG_GROUPBY_MISSING,aggregation,mismatch,"expected 3 row(s), got 3",'name' is selected but is neither aggregated nor listed in GROUP BY.
+58,WH_HAVING_NO_AGG,where_vs_having,mismatch,"expected 2 row(s), got 3",HAVING without an aggregate is usually a WHERE condition.
+59,WH_HAVING_NO_AGG,where_vs_having,mismatch,"expected 2 row(s), got 3",HAVING without an aggregate is usually a WHERE condition.
+60,,,match,,
+61,SYN_QUOTE,syntax,error,"unrecognized token: ""'A%""",A quote (') is opened but never closed: 'A%;...
+62,JOIN_CARTESIAN,join,mismatch,"expected 3 row(s), got 4",Several tables are listed in FROM but WHERE does not connect them (e.g. a.id = b.a_id).
+63,SEM_RESULT_MISMATCH,semantic,mismatch,"expected 3 row(s), got 0",The query runs but its result differs from the expected answer; re-read the question.
+64,LOGIC_ALWAYS_TRUE,logic,mismatch,"expected 10 row(s), got 12",'d.dept_name <> 'CSE' OR d.dept_name <> 'EEE'' is true for every row; you probably need AND.
+65,LOGIC_AND_OR_PRECEDENCE,logic,mismatch,"expected 10 row(s), got 12",AND binds tighter than OR; add parentheses to make the intended grouping explicit.
+66,SYN_BETWEEN_NO_AND,syntax,error,"near ""ORDER"": syntax error",BETWEEN needs the form: x BETWEEN low AND high.
+67,,,match,,
+68,SUBQ_SCALAR_MULTIROW,subquery,match,,"A sub-query used with a comparison operator must return one row (use an aggregate, LIMIT 1, or IN)."
+69,SYN_BETWEEN_NO_AND,syntax,error,"near ""ORDER"": syntax error",BETWEEN needs the form: x BETWEEN low AND high.
+70,,,match,,
+71,,,match,,
+72,,,match,,
+73,SYN_BETWEEN_NO_AND,syntax,error,"near ""ORDER"": syntax error",BETWEEN needs the form: x BETWEEN low AND high.
+74,SYN_DOUBLE_QUOTED_STRING,syntax,match,,"""Database Systems"" uses double quotes, which name a column in standard SQL; use single quotes for text values."
+75,LOGIC_LIKE_NO_WILDCARD,logic,mismatch,"expected 3 row(s), got 0","LIKE 'A' has no % or _, so it behaves like =; add a wildcard such as 'A%'."
+76,NULL_NOT_IN_SUBQUERY,null_handling,match,,"If the sub-query returns a NULL, NOT IN returns no rows; prefer NOT EXISTS."
+77,,,match,,
+78,,,match,,
+79,SYN_KEYWORD_TYPO,syntax,error,"near ""student"": syntax error",'FORM' looks like a misspelling of FROM.
+80,SYN_QUOTE,syntax,error,"unrecognized token: ""'A%""",A quote (') is opened but never closed: 'A%...
+81,NULL_EQ_NULL,null_handling,mismatch,"expected 3 row(s), got 0","Nothing equals NULL, not even NULL; use IS NULL or IS NOT NULL."
+82,JOIN_NO_ON,join,mismatch,"expected 7 row(s), got 31","A JOIN has no ON condition, so every row is paired with every row (Cartesian product)."
+83,AGG_MIXED_NO_GROUP,aggregation,mismatch,"expected 2 row(s), got 1",SELECT mixes an aggregate with a plain column but there is no GROUP BY.
+84,,,match,,
+85,SEM_RESULT_MISMATCH,semantic,mismatch,"expected 3 row(s), got 0",The query runs but its result differs from the expected answer; re-read the question.
+86,WH_AGG_IN_WHERE,where_vs_having,error,misuse of aggregate: COUNT(),"WHERE filters rows before grouping, so it cannot use an aggregate; use HAVING."
+87,,,match,,
+88,NULL_EQ_NULL,null_handling,mismatch,"expected 3 row(s), got 0","Nothing equals NULL, not even NULL; use IS NULL or IS NOT NULL."
+89,JOIN_CARTESIAN,join,mismatch,"expected 7 row(s), got 496",Several tables are listed in FROM but WHERE does not connect them (e.g. a.id = b.a_id).
+90,LOGIC_AND_OR_PRECEDENCE,logic,mismatch,"expected 10 row(s), got 12",AND binds tighter than OR; add parentheses to make the intended grouping explicit.

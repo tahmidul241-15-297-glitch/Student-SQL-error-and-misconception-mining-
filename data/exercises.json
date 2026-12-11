@@ -1,0 +1,56 @@
+[
+  {
+    "exercise_id": 1,
+    "title": "Students without an email",
+    "prompt": "List the names of students who have no email recorded, in alphabetical order.",
+    "reference_sql": "SELECT name FROM student WHERE email IS NULL ORDER BY name"
+  },
+  {
+    "exercise_id": 2,
+    "title": "Large departments",
+    "prompt": "For each department that has more than 2 students, show the department name and the number of students.",
+    "reference_sql": "SELECT d.dept_name, COUNT(*) AS n FROM department d JOIN student s ON s.dept_id = d.dept_id GROUP BY d.dept_name HAVING COUNT(*) > 2 ORDER BY d.dept_name"
+  },
+  {
+    "exercise_id": 3,
+    "title": "Database Systems enrollments",
+    "prompt": "Show each student name together with the course title for everyone enrolled in 'Database Systems'.",
+    "reference_sql": "SELECT s.name, c.title FROM student s JOIN enrollment e ON e.student_id = s.student_id JOIN course c ON c.course_id = e.course_id WHERE c.title = 'Database Systems' ORDER BY s.name"
+  },
+  {
+    "exercise_id": 4,
+    "title": "Top CGPA",
+    "prompt": "List the names of the students who have the highest CGPA (include ties).",
+    "reference_sql": "SELECT name FROM student WHERE cgpa = (SELECT MAX(cgpa) FROM student) ORDER BY name"
+  },
+  {
+    "exercise_id": 5,
+    "title": "Students with no enrollment",
+    "prompt": "List the names of students who are not enrolled in any course.",
+    "reference_sql": "SELECT s.name FROM student s WHERE NOT EXISTS (SELECT 1 FROM enrollment e WHERE e.student_id = s.student_id) ORDER BY s.name"
+  },
+  {
+    "exercise_id": 6,
+    "title": "Average grade point per department",
+    "prompt": "For each department, show the department name and the average grade point of its students' enrollments.",
+    "reference_sql": "SELECT d.dept_name, AVG(e.grade_point) AS avg_gp FROM department d JOIN student s ON s.dept_id = d.dept_id JOIN enrollment e ON e.student_id = s.student_id GROUP BY d.dept_name ORDER BY d.dept_name"
+  },
+  {
+    "exercise_id": 7,
+    "title": "CSE or EEE with good CGPA",
+    "prompt": "List the names of students from the CSE or EEE department whose CGPA is at least 3.0.",
+    "reference_sql": "SELECT s.name FROM student s JOIN department d ON d.dept_id = s.dept_id WHERE (d.dept_name = 'CSE' OR d.dept_name = 'EEE') AND s.cgpa >= 3.0 ORDER BY s.name"
+  },
+  {
+    "exercise_id": 8,
+    "title": "Mid-credit courses",
+    "prompt": "List the titles of courses worth between 2 and 3 credits (inclusive).",
+    "reference_sql": "SELECT title FROM course WHERE credit BETWEEN 2 AND 3 ORDER BY title"
+  },
+  {
+    "exercise_id": 9,
+    "title": "Names starting with A",
+    "prompt": "List the names of students whose name starts with the letter A.",
+    "reference_sql": "SELECT name FROM student WHERE name LIKE 'A%' ORDER BY name"
+  }
+]

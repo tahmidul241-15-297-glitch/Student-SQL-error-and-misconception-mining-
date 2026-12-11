@@ -1,0 +1,9 @@
+category,gold_count,tool_count
+syntax,17,17
+join,10,4
+aggregation,6,6
+where_vs_having,6,6
+null_handling,3,5
+subquery,2,2
+logic,12,10
+semantic,2,10

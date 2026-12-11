@@ -1,0 +1,122 @@
+submission_id,anon_id,exercise_id,submitted_at,sql_text,gold_labels,annotator
+1,47860669af44,2,2026-10-07 16:58:00,"SELECT d.dept_name, COUNT(*) AS n
+FROM department d JOIN student s ON s.dept_id = d.dept_id GROUP BY d.dept_name HAVING COUNT(*) > 2 ORDER BY d.dept_name;",,SYNTHETIC-by-construction
+2,dae67da4e165,2,2026-10-16 20:59:00,"SELECT d.dept_name, COUNT(*) AS n
+FROM department d JOIN student s ON s.dept_id = d.dept_id WHERE COUNT(*) > 2 GROUP BY d.dept_name ORDER BY d.dept_name;",where_vs_having,SYNTHETIC-by-construction
+3,dae67da4e165,9,2026-10-23 19:03:00,"SELECT name
+FROM student WHERE SUBSTR(name, 1, 1) = 'A' ORDER BY name",,SYNTHETIC-by-construction
+4,8f2111b1143b,3,2026-10-22 17:58:00,"SELECT s.name, c.title
+FROM student s JOIN enrollment e ON e.student_id = c.course_id JOIN course c ON c.course_id = e.course_id WHERE c.title = 'Database Systems' ORDER BY s.name;",join,SYNTHETIC-by-construction
+5,8a83d94d44b7,2,2026-10-11 09:27:00,"SELECT d.dept_name, COUNT(*) AS n FROM department d JOIN student s ON s.dept_id = d.dept_id GROUP BY d.dept_name HAVING COUNT(*) > 2 ORDER BY d.dept_name;",,SYNTHETIC-by-construction
+6,3787a03f4957,8,2026-10-19 16:19:00,"SELECT title
+FROM course WHERE credit > 2 AND credit < 3 ORDER BY title;",logic,SYNTHETIC-by-construction
+7,be57b4c0e674,4,2026-10-07 04:34:00,SELECT name FROM student ORDER BY cgpa DESC LIMIT 1,semantic,SYNTHETIC-by-construction
+8,3787a03f4957,2,2026-10-13 19:10:00,"SELECT d.dept_name, COUNT(*) AS n FROM department d JOIN student s ON s.dept_id = d.dept_id GROUP BY d.dept_name HAVING COUNT(*) > 2 ORDER BY d.dept_name;",,SYNTHETIC-by-construction
+9,505990fb6d35,4,2026-10-19 05:40:00,SELECT name FROM student WHERE cgpa = (SELECT MAX(cgpa) FROM student ORDER BY name,syntax,SYNTHETIC-by-construction
+10,47860669af44,9,2026-10-19 22:31:00,SELECT name FROM student WHERE name LIKE 'A' ORDER BY name;,logic,SYNTHETIC-by-construction
+11,eab82a99a70c,4,2026-10-12 13:16:00,"SELECT name
+FROM student ORDER BY cgpa DESC LIMIT 1;",semantic,SYNTHETIC-by-construction
+12,c00859e76198,5,2026-10-20 06:57:00,SELECT name FROM student WHERE student_id NOT IN (SELECT student_id FROM enrollment) ORDER BY name;,,SYNTHETIC-by-construction
+13,47860669af44,7,2026-10-10 23:41:00,SELECT s.name FROM student s JOIN department d ON d.dept_id = s.dept_id WHERE d.dept_name = 'CSE' AND d.dept_name = 'EEE' AND s.cgpa >= 3.0 ORDER BY s.name;,logic,SYNTHETIC-by-construction
+14,9bc9a4f2ff5e,9,2026-10-10 08:46:00,"SELECT name FROM student WHERE SUBSTR(name, 1, 1) = 'A' ORDER BY name;",,SYNTHETIC-by-construction
+15,6cc0ee8b19fe,9,2026-10-09 00:22:00,SELECT name FROM student WHERE name LIKE 'A' ORDER BY name;,logic,SYNTHETIC-by-construction
+16,dae67da4e165,2,2026-10-24 23:06:00,"SELECT d.dept_name, COUNT(*) AS n FROM department d JOIN student s ON s.dept_id = d.dept_id GROUP BY d.dept_name HAVING COUNT(*) > 2 ORDER BY d.dept_name",,SYNTHETIC-by-construction
+17,4cfd63eccc4a,2,2026-10-13 02:46:00,"SELECT d.dept_name, s.name, COUNT(*) AS n FROM department d JOIN student s ON s.dept_id = d.dept_id GROUP BY d.dept_name HAVING COUNT(*) > 2",aggregation,SYNTHETIC-by-construction
+18,8b862b94412c,5,2026-10-21 18:02:00,"SELECT s.name
+FROM student s JOIN enrollment e ON e.student_id = s.student_id WHERE e.course_id IS NULL ORDER BY s.name",join,SYNTHETIC-by-construction
+19,fe71c54ba7a0,9,2026-10-12 03:59:00,SELECT name FROM student WHERE name LIKE 'A%,syntax,SYNTHETIC-by-construction
+20,dae67da4e165,4,2026-10-17 10:38:00,SELECT name FROM student WHERE cgpa = (SELECT MAX(cgpa) FROM student) ORDER BY name,,SYNTHETIC-by-construction
+21,922d65b35c33,6,2026-10-24 07:12:00,"SELECT d.dept_name, AVG(e.grade_point) AS avg_gp FROM department d JOIN student s ON s.dept_id = d.dept_id JOIN enrollment e ON e.student_id = s.student_id",aggregation,SYNTHETIC-by-construction
+22,47860669af44,4,2026-10-06 22:47:00,"SELECT name
+FROM student WHERE cgpa = (SELECT MAX(cgpa) FROM student) ORDER BY name;",,SYNTHETIC-by-construction
+23,6cc0ee8b19fe,3,2026-10-17 09:10:00,"SELECT s.name, c.title FROM student s, enrollment e, course c WHERE s.student_id = e.student_id AND e.course_id = c.course_id AND c.title = 'Database Systems' ORDER BY s.name;",,SYNTHETIC-by-construction
+24,3787a03f4957,4,2026-10-14 10:54:00,SELECT name FROM student WHERE cgpa = (SELECT MAX(cgpa) FROM student ORDER BY name,syntax,SYNTHETIC-by-construction
+25,dae67da4e165,8,2026-10-13 01:38:00,"SELECT title
+FROM course WHERE credit > 2 AND credit < 3 ORDER BY title;",logic,SYNTHETIC-by-construction
+26,be57b4c0e674,9,2026-10-06 17:09:00,"SELECT name
+FROM student WHERE name LIKE 'A%' ORDER BY name",,SYNTHETIC-by-construction
+27,c00859e76198,2,2026-10-20 14:21:00,"SELECT d.dept_name, COUNT(*) AS n
+FROM department d JOIN student s ON s.dept_id = d.dept_id GROUP BY d.dept_name HAVING d.dept_name <> 'Law' ORDER BY d.dept_name;",where_vs_having,SYNTHETIC-by-construction
+28,be57b4c0e674,4,2026-10-16 03:08:00,SELECT name FROM student WHERE cgpa = (SELECT MAX(cgpa) FROM student ORDER BY name,syntax,SYNTHETIC-by-construction
+29,6cc0ee8b19fe,8,2026-10-13 10:29:00,"SELECT title
+FROM course WHERE credit BETWEEN 3 AND 2 ORDER BY title",logic,SYNTHETIC-by-construction
+30,4cfd63eccc4a,7,2026-10-20 01:54:00,"SELECT s.name
+FROM student s JOIN department d ON d.dept_id = s.dept_id WHERE d.dept_name = 'CSE' AND d.dept_name = 'EEE' AND s.cgpa >= 3.0 ORDER BY s.name",logic,SYNTHETIC-by-construction
+31,eb777e9ae829,1,2026-10-09 17:38:00,SELECT name FORM student WHERE email IS NULL ORDER BY name;,syntax,SYNTHETIC-by-construction
+32,aa2f4fa70b74,9,2026-10-25 06:35:00,"SELECT name
+FROM student WHERE name = 'A%' ORDER BY name;",logic,SYNTHETIC-by-construction
+33,dae67da4e165,8,2026-10-17 16:13:00,"SELECT title
+FROM course WHERE credit BETWEEN 2 OR 3 ORDER BY title",syntax,SYNTHETIC-by-construction
+34,eab82a99a70c,2,2026-10-10 05:44:00,"SELECT d.dept_name, COUNT(*) AS n
+FROM department d JOIN student s ON s.dept_id = d.dept_id HAVING COUNT(*) > 2;",aggregation,SYNTHETIC-by-construction
+35,d35bd4cba8f3,1,2026-10-23 05:12:00,SELECT name FROM student WHERE email IS NULL ORDER BY name;,,SYNTHETIC-by-construction
+36,47860669af44,5,2026-10-06 16:56:00,"SELECT s.name
+FROM student s JOIN enrollment e ON e.student_id = s.student_id WHERE e.course_id IS NULL ORDER BY s.name;",join,SYNTHETIC-by-construction
+37,fe71c54ba7a0,1,2026-10-24 18:41:00,"SELECT name
+FROM student WHERE email = NULL ORDER BY name;",null_handling,SYNTHETIC-by-construction
+38,be57b4c0e674,3,2026-10-06 22:06:00,"SELECT s.name, c.title FROM student s JOIN enrollment e ON e.student_id = s.student_id JOIN course c ON c.course_id = e.course_id WHERE c.title = 'Database Systems' ORDER BY s.name;",,SYNTHETIC-by-construction
+39,6cc0ee8b19fe,7,2026-10-07 05:46:00,SELECT s.name FROM student s JOIN department d ON d.dept_id = s.dept_id WHERE (d.dept_name = 'CSE' OR d.dept_name = 'EEE') AND s.cgpa >= 3.0 ORDER BY s.name;,,SYNTHETIC-by-construction
+40,8b862b94412c,9,2026-10-10 19:21:00,"SELECT name
+FROM student WHERE SUBSTR(name, 1, 1) = 'A' ORDER BY name",,SYNTHETIC-by-construction
+41,dae67da4e165,7,2026-10-07 00:37:00,"SELECT s.name FROM student s JOIN department d ON d.dept_id = s.dept_id WHERE d.dept_name IN ('CSE', 'EEE') AND s.cgpa >= 3.0 ORDER BY s.name",,SYNTHETIC-by-construction
+42,fe71c54ba7a0,8,2026-10-10 05:24:00,SELECT title FROM course WHERE credit BETWEEN 2 OR 3 ORDER BY title;,syntax,SYNTHETIC-by-construction
+43,922d65b35c33,5,2026-10-13 18:48:00,SELECT s.name FROM student s LEFT JOIN enrollment e ON e.student_id = s.student_id WHERE e.student_id IS NULL ORDER BY s.name,,SYNTHETIC-by-construction
+44,fe71c54ba7a0,3,2026-10-23 17:47:00,SELECT s.name c.title FROM student s JOIN enrollment e ON e.student_id = s.student_id JOIN course c ON c.course_id = e.course_id WHERE c.title = 'Database Systems' ORDER BY s.name,syntax,SYNTHETIC-by-construction
+45,9bc9a4f2ff5e,1,2026-10-25 08:34:00,SELECT name FORM student WHERE email IS NULL ORDER BY name;,syntax,SYNTHETIC-by-construction
+46,eb777e9ae829,5,2026-10-11 18:52:00,SELECT s.name FROM student s WHERE NOT EXISTS (SELECT 1 FROM enrollment e WHERE e.student_id = s.student_id) ORDER BY s.name;,,SYNTHETIC-by-construction
+47,8a83d94d44b7,6,2026-10-24 15:05:00,"SELECT dept_name, AVG(grade_point) AS avg_gp FROM department NATURAL JOIN student NATURAL JOIN enrollment GROUP BY dept_name ORDER BY dept_name;",,SYNTHETIC-by-construction
+48,8b862b94412c,2,2026-10-08 08:26:00,"SELECT d.dept_name, COUNT(*) AS n
+FROM department d JOIN student s ON s.dept_id = d.dept_id GROUP BY d.dept_name HAVING d.dept_name <> 'Law' ORDER BY d.dept_name;",where_vs_having,SYNTHETIC-by-construction
+49,aa2f4fa70b74,3,2026-10-07 22:05:00,SELECT s.name c.title FROM student s JOIN enrollment e ON e.student_id = s.student_id JOIN course c ON c.course_id = e.course_id WHERE c.title = 'Database Systems' ORDER BY s.name,syntax,SYNTHETIC-by-construction
+50,8a83d94d44b7,3,2026-10-08 06:36:00,"SELECT s.name, c.title FROM student s JOIN enrollment e ON e.student_id = c.course_id JOIN course c ON c.course_id = e.course_id WHERE c.title = 'Database Systems' ORDER BY s.name;",join,SYNTHETIC-by-construction
+51,4cfd63eccc4a,5,2026-10-11 01:16:00,SELECT s.name FROM student s WHERE NOT EXISTS (SELECT 1 FROM enrollment e WHERE e.student_id = s.student_id) ORDER BY s.name;,,SYNTHETIC-by-construction
+52,505990fb6d35,6,2026-10-10 18:17:00,"SELECT d.dept_name, s.name, AVG(e.grade_point) AS avg_gp FROM department d JOIN student s ON s.dept_id = d.dept_id JOIN enrollment e ON e.student_id = s.student_id GROUP BY d.dept_name",aggregation,SYNTHETIC-by-construction
+53,6cc0ee8b19fe,3,2026-10-23 04:17:00,"SELECT s.name, c.title
+FROM student s, enrollment e, course c WHERE c.title = 'Database Systems' ORDER BY s.name",join,SYNTHETIC-by-construction
+54,be57b4c0e674,4,2026-10-16 02:03:00,SELECT name FROM student WHERE cgpa = (SELECT MAX(cgpa) FROM student) ORDER BY name;,,SYNTHETIC-by-construction
+55,be57b4c0e674,4,2026-10-25 04:51:00,"SELECT name FROM student WHERE cgpa IN (SELECT MAX(cgpa), MIN(cgpa) FROM student)",subquery,SYNTHETIC-by-construction
+56,8b862b94412c,4,2026-10-06 22:54:00,SELECT name FROM student WHERE cgpa = (SELECT MAX(cgpa) FROM student) ORDER BY name;,,SYNTHETIC-by-construction
+57,dae67da4e165,6,2026-10-12 21:51:00,"SELECT d.dept_name, s.name, AVG(e.grade_point) AS avg_gp FROM department d JOIN student s ON s.dept_id = d.dept_id JOIN enrollment e ON e.student_id = s.student_id GROUP BY d.dept_name",aggregation,SYNTHETIC-by-construction
+58,8a83d94d44b7,2,2026-10-11 09:58:00,"SELECT d.dept_name, COUNT(*) AS n
+FROM department d JOIN student s ON s.dept_id = d.dept_id GROUP BY d.dept_name HAVING d.dept_name <> 'Law' ORDER BY d.dept_name",where_vs_having,SYNTHETIC-by-construction
+59,fe71c54ba7a0,2,2026-10-19 04:04:00,"SELECT d.dept_name, COUNT(*) AS n FROM department d JOIN student s ON s.dept_id = d.dept_id GROUP BY d.dept_name HAVING d.dept_name <> 'Law' ORDER BY d.dept_name;",where_vs_having,SYNTHETIC-by-construction
+60,fe71c54ba7a0,2,2026-10-05 09:55:00,"SELECT d.dept_name, COUNT(*) AS n
+FROM department d JOIN student s ON s.dept_id = d.dept_id GROUP BY d.dept_name HAVING COUNT(*) > 2 ORDER BY d.dept_name",,SYNTHETIC-by-construction
+61,aa2f4fa70b74,9,2026-10-15 04:32:00,SELECT name FROM student WHERE name LIKE 'A%;,syntax,SYNTHETIC-by-construction
+62,fe71c54ba7a0,6,2026-10-12 05:00:00,"SELECT d.dept_name, AVG(e.grade_point) AS avg_gp FROM department d, student s, enrollment e GROUP BY d.dept_name",join,SYNTHETIC-by-construction
+63,eb777e9ae829,5,2026-10-08 06:30:00,SELECT s.name FROM student s JOIN enrollment e ON e.student_id = s.student_id WHERE e.course_id IS NULL ORDER BY s.name;,join,SYNTHETIC-by-construction
+64,922d65b35c33,7,2026-10-19 09:09:00,SELECT s.name FROM student s JOIN department d ON d.dept_id = s.dept_id WHERE s.cgpa >= 3.0 AND (d.dept_name <> 'CSE' OR d.dept_name <> 'EEE') ORDER BY s.name,logic,SYNTHETIC-by-construction
+65,8f2111b1143b,7,2026-10-23 06:07:00,SELECT s.name FROM student s JOIN department d ON d.dept_id = s.dept_id WHERE d.dept_name = 'CSE' OR d.dept_name = 'EEE' AND s.cgpa >= 3.0 ORDER BY s.name;,logic,SYNTHETIC-by-construction
+66,505990fb6d35,8,2026-10-23 11:44:00,"SELECT title
+FROM course WHERE credit BETWEEN 2 OR 3 ORDER BY title;",syntax,SYNTHETIC-by-construction
+67,922d65b35c33,2,2026-10-10 17:16:00,"SELECT d.dept_name, COUNT(*) AS n
+FROM department d JOIN student s ON s.dept_id = d.dept_id GROUP BY d.dept_name HAVING COUNT(*) > 2 ORDER BY d.dept_name",,SYNTHETIC-by-construction
+68,aa2f4fa70b74,4,2026-10-16 04:29:00,"SELECT name
+FROM student WHERE cgpa = (SELECT cgpa FROM student WHERE cgpa > 3.9) ORDER BY name;",subquery,SYNTHETIC-by-construction
+69,c00859e76198,8,2026-10-14 02:42:00,SELECT title FROM course WHERE credit BETWEEN 2 OR 3 ORDER BY title,syntax,SYNTHETIC-by-construction
+70,6cc0ee8b19fe,7,2026-10-07 19:12:00,SELECT s.name FROM student s JOIN department d ON d.dept_id = s.dept_id WHERE (d.dept_name = 'CSE' OR d.dept_name = 'EEE') AND s.cgpa >= 3.0 ORDER BY s.name,,SYNTHETIC-by-construction
+71,4cfd63eccc4a,4,2026-10-24 16:18:00,"SELECT name
+FROM student WHERE cgpa = (SELECT MAX(cgpa) FROM student) ORDER BY name;",,SYNTHETIC-by-construction
+72,8f2111b1143b,8,2026-10-18 22:11:00,SELECT title FROM course WHERE credit >= 2 AND credit <= 3 ORDER BY title,,SYNTHETIC-by-construction
+73,d35bd4cba8f3,8,2026-10-17 20:12:00,SELECT title FROM course WHERE credit BETWEEN 2 OR 3 ORDER BY title;,syntax,SYNTHETIC-by-construction
+74,8b862b94412c,3,2026-10-24 11:40:00,"SELECT s.name, c.title FROM student s JOIN enrollment e ON e.student_id = s.student_id JOIN course c ON c.course_id = e.course_id WHERE c.title = ""Database Systems"" ORDER BY s.name",syntax,SYNTHETIC-by-construction
+75,be57b4c0e674,9,2026-10-11 21:02:00,"SELECT name
+FROM student WHERE name LIKE 'A' ORDER BY name;",logic,SYNTHETIC-by-construction
+76,9bc9a4f2ff5e,5,2026-10-14 02:11:00,"SELECT name
+FROM student WHERE student_id NOT IN (SELECT student_id FROM enrollment) ORDER BY name;",,SYNTHETIC-by-construction
+77,eb777e9ae829,4,2026-10-06 19:00:00,SELECT name FROM student WHERE cgpa = (SELECT MAX(cgpa) FROM student) ORDER BY name;,,SYNTHETIC-by-construction
+78,c00859e76198,7,2026-10-14 00:44:00,SELECT s.name FROM student s JOIN department d ON d.dept_id = s.dept_id WHERE (d.dept_name = 'CSE' OR d.dept_name = 'EEE') AND s.cgpa >= 3.0 ORDER BY s.name,,SYNTHETIC-by-construction
+79,6cc0ee8b19fe,1,2026-10-24 09:25:00,SELECT name FORM student WHERE email IS NULL ORDER BY name,syntax,SYNTHETIC-by-construction
+80,be57b4c0e674,9,2026-10-16 11:38:00,SELECT name FROM student WHERE name LIKE 'A%,syntax,SYNTHETIC-by-construction
+81,eab82a99a70c,5,2026-10-23 12:53:00,SELECT s.name FROM student s LEFT JOIN enrollment e ON e.student_id = s.student_id WHERE e.student_id = NULL ORDER BY s.name,null_handling,SYNTHETIC-by-construction
+82,dae67da4e165,3,2026-10-14 08:11:00,"SELECT s.name, c.title FROM student s JOIN enrollment e ON e.student_id = s.student_id JOIN course c WHERE c.title = 'Database Systems' ORDER BY s.name",join,SYNTHETIC-by-construction
+83,eab82a99a70c,2,2026-10-11 07:04:00,"SELECT d.dept_name, COUNT(*) AS n FROM department d JOIN student s ON s.dept_id = d.dept_id HAVING COUNT(*) > 2;",aggregation,SYNTHETIC-by-construction
+84,6cc0ee8b19fe,6,2026-10-11 16:57:00,"SELECT dept_name, AVG(grade_point) AS avg_gp FROM department NATURAL JOIN student NATURAL JOIN enrollment GROUP BY dept_name ORDER BY dept_name",,SYNTHETIC-by-construction
+85,be57b4c0e674,5,2026-10-13 08:07:00,"SELECT s.name
+FROM student s JOIN enrollment e ON e.student_id = s.student_id WHERE e.course_id IS NULL ORDER BY s.name",join,SYNTHETIC-by-construction
+86,dae67da4e165,2,2026-10-09 21:52:00,"SELECT d.dept_name, COUNT(*) AS n FROM department d JOIN student s ON s.dept_id = d.dept_id WHERE COUNT(*) > 2 GROUP BY d.dept_name ORDER BY d.dept_name",where_vs_having,SYNTHETIC-by-construction
+87,d35bd4cba8f3,3,2026-10-10 08:02:00,"SELECT s.name, c.title FROM student s, enrollment e, course c WHERE s.student_id = e.student_id AND e.course_id = c.course_id AND c.title = 'Database Systems' ORDER BY s.name",,SYNTHETIC-by-construction
+88,4cfd63eccc4a,5,2026-10-21 17:19:00,SELECT s.name FROM student s LEFT JOIN enrollment e ON e.student_id = s.student_id WHERE e.student_id = NULL ORDER BY s.name,null_handling,SYNTHETIC-by-construction
+89,eab82a99a70c,3,2026-10-18 11:27:00,"SELECT s.name, c.title FROM student s, enrollment e, course c WHERE c.title = 'Database Systems' ORDER BY s.name",join,SYNTHETIC-by-construction
+90,be57b4c0e674,7,2026-10-19 15:33:00,"SELECT s.name
+FROM student s JOIN department d ON d.dept_id = s.dept_id WHERE d.dept_name = 'CSE' OR d.dept_name = 'EEE' AND s.cgpa >= 3.0 ORDER BY s.name",logic,SYNTHETIC-by-construction
